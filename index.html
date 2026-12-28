@@ -133,21 +133,25 @@
   /* Hai tấm ảnh chụp ở lễ, chạm để đưa lên trước */
   #snaps{gap:min(3vh,24px)}
   #snaps .big{--s:#2b3768;font-size:min(7.4vw,31px)}
-  .pile{position:relative;width:min(92vw,410px,56vh);aspect-ratio:1/1.04}
-  .snap{position:absolute;width:62%;padding:2.4% 2.4% 8%;background:#fffdf7;border-radius:3px;box-shadow:0 1px 2px #1d254a55,0 16px 34px -8px #1d254a99;opacity:0;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .7s}
+  .pile{display:flex;justify-content:center;gap:min(3.2vw,14px);width:min(94vw,430px);padding-bottom:30px}
+  .snap{flex:none;width:min(42.5vw,195px,31vh);padding:6px 6px 16px;background:#fffdf7;border-radius:3px;box-shadow:0 1px 2px #1d254a55,0 14px 28px -8px #1d254a99;opacity:0;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .7s}
   .snap img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-  .snap:first-child{left:0;top:0;transform:translate(-60%,20%) rotate(-24deg)}
-  .snap:last-child{right:0;bottom:0;transform:translate(60%,20%) rotate(24deg)}
+  .snap:first-child{transform:translate(-60%,20%) rotate(-24deg)}
+  .snap:last-child{transform:translate(60%,20%) rotate(24deg)}
   .snap.on{opacity:1}
-  .snap.on:first-child{transform:rotate(-5deg) scale(.94)}
-  .snap.on:last-child{transform:rotate(4deg) scale(.94)}
-  .snap.front{z-index:1}
-  .snap.on.front:first-child{transform:rotate(-3deg) scale(1.05)}
-  .snap.on.front:last-child{transform:rotate(2deg) scale(1.05)}
+  .snap.on:first-child{transform:rotate(-1.6deg)}
+  .snap.on:last-child{transform:translateY(26px) rotate(1.6deg)}
+
+  /* Chạm vào ảnh để xem lớn */
+  .snap,.print{cursor:zoom-in}
+  #zoom{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:0;background:#0d1836e6;border:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:zoom-out}
+  #zoom.up{opacity:1;visibility:visible}
+  #zoom img{display:block;max-width:92vw;max-height:82vh;padding:9px;background:#fffdf7;border-radius:3px;box-shadow:0 20px 60px #0008;transform:scale(.9);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+  #zoom.up img{transform:none}
 
   #grad{gap:min(2.2vh,18px)}
   #grad .big{--s:#123a6b;font-size:min(7.8vw,32px,4.1vh);padding-bottom:.2em}
-  #grad .print{color:#1f4470;font-size:min(4.2vw,17px)}
+  #grad .print{color:#1f4470}
   /* Chuyện anh kia dừng xe giữa cầu */
   #tale{justify-content:flex-start;padding-top:calc(9vh + env(safe-area-inset-top))}
   #tale .big{--s:#0d1c40;font-size:min(6.6vw,27px);line-height:1.3;margin-bottom:.55em}
@@ -219,7 +223,7 @@
   /* Một tấm hình, hai màn hình */
   #pair{gap:min(2.4vh,20px)}
   #pair .big{--s:#3a1d52;font-size:min(7.6vw,31px);padding-bottom:.2em}
-  .trio{position:relative;width:min(92vw,400px,50vh);aspect-ratio:1/1.24}
+  .trio{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:min(1.8vh,14px) min(3.2vw,14px);width:min(94vw,430px)}
   .print{position:absolute;width:47%;padding:2% 2% 1%;background:#fffdf7;border-radius:3px;color:#4a2c5e;text-align:center;font-size:min(4.6vw,19px);line-height:1.5;box-shadow:0 1px 2px #2a123f55,0 16px 32px -8px #2a123faa;opacity:0;transition:transform 1s cubic-bezier(.3,1.3,.5,1),opacity .7s}
   .print img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
   .print:nth-child(1){z-index:1;left:25%;top:0;width:50%;padding-bottom:2%;transform:translateY(-60px) scale(.8)}
@@ -229,6 +233,12 @@
   .print.on:nth-child(1){transform:rotate(1.2deg)}
   .print.on:nth-child(2){transform:rotate(-4deg)}
   .print.on:nth-child(3){transform:rotate(3.5deg)}
+  .trio .print:nth-child(n){position:static;flex:none;width:min(44.5vw,200px,19.6vh);padding:6px 6px 2px}
+  .trio .print:nth-child(1){margin:0 25%;padding-bottom:6px}
+  .trio .print.on:nth-child(1){transform:rotate(.8deg)}
+  .trio .print.on:nth-child(2){transform:rotate(-1.4deg)}
+  .trio .print.on:nth-child(3){transform:rotate(1.4deg)}
+  .trio figcaption{font-size:min(4.3vw,18px,2.15vh);white-space:nowrap}
 
   /* Thả đèn */
   .lantern{position:absolute;left:50%;top:44%;width:150px;margin-left:-75px;text-align:center;transition:transform 5s cubic-bezier(.5,0,.6,1),opacity 1.2s 3.4s}
@@ -308,6 +318,8 @@
   <div class="hint" id="hint">chạm vào nến</div>
 </section>
 
+<button id="zoom" aria-label="Đóng ảnh"><img alt=""></button>
+
 <section class="page" id="grad" aria-label="Chúc mừng em">
   <p class="w see big">Chúc mừng Phạm Anh Thư,<br>em làm được rồi!</p>
   <div class="trio">
@@ -353,7 +365,7 @@
 <section class="page" id="snaps" aria-label="Hai tấm ảnh anh chụp">
   <p class="w see big">Hôm qua anh có chụp lúc em tốt nghiệp</p>
   <div class="pile">
-    <button class="snap see front"><img src="le-1.jpg" alt="Sân lễ tốt nghiệp nhìn từ chỗ anh đứng"></button>
+    <button class="snap see"><img src="le-1.jpg" alt="Sân lễ tốt nghiệp nhìn từ chỗ anh đứng"></button>
     <button class="snap see"><img src="le-2.jpg" alt="Sân khấu lễ vinh danh"></button>
   </div>
   <p class="w see big">mà anh đứng góc xấu quá, chụp không có đẹp nên anh chưa gửi 🥹</p>
@@ -1420,7 +1432,11 @@ $('#candle').addEventListener('click', e => {
     dust(r.left + r.width / 2, r.top + r.height * .36, Math.cos(a) * v, Math.sin(a) * v - .3);
   }, i * 22);
 });
-document.querySelectorAll('.snap').forEach(b => b.addEventListener('click', () => document.querySelectorAll('.snap').forEach(o => o.classList.toggle('front', o === b))));
+const zoom = $('#zoom');
+document.querySelectorAll('.snap,.print').forEach(b => b.addEventListener('click', () => { if (busy) return; const i = b.querySelector('img'), z = zoom.firstChild; z.src = i.src; z.alt = i.alt; zoom.classList.add('up'); }));
+zoom.addEventListener('click', () => zoom.classList.remove('up'));
+for (const e of ['touchstart', 'touchmove', 'touchend', 'wheel', 'pointerdown', 'pointerup']) zoom.addEventListener(e, v => v.stopPropagation(), {passive: true});
+addEventListener('keydown', e => { if (zoom.classList.contains('up')) { zoom.classList.remove('up'); e.stopImmediatePropagation(); } }, true);
 $('#hint').addEventListener('click', () => turn(1));
 
 $('#go').addEventListener('click', () => {
